@@ -29,6 +29,14 @@ cp -r skills/esl-error-feedback skills/esl-english-grammar ~/.codex/skills/
 
 Both skills are plain Markdown (`SKILL.md`) with YAML frontmatter and work in any tool that loads agent skills.
 
+## Drop a file
+
+You can drop a PDF, DOCX, photo, or text file with minimal prompting:
+
+- **Clear student work** (essay, handwritten photo, transcript) runs `esl-error-feedback` immediately and states the inferred CEFR level in 1 line. Short A1-A2 homework stays as paste-ready Markdown in chat; full essays and exam reviews write `<slug>-teacher.md` and `<slug>-student.html` (auto-converted to `.pdf` if Chrome, Edge, WeasyPrint, or LibreOffice is already installed).
+- **Clear textbook or exam page** (10 pages or fewer) runs `esl-english-grammar` immediately and writes `<slug>-teacher.md` (notes + key) plus `<slug>-student.html` / `.pdf` (clean A4 worksheet, no answer key).
+- **Mixed scan** (printed worksheet with handwritten answers) or **PDF over 10 pages** triggers one 1-line question before running so you do not waste a turn.
+
 ## Example output
 
 Given a short B1 paragraph from a Russian-speaking student (assuming a prior log already recorded 2 instances of stative verbs in Continuous and 1 instance of Present Perfect with a finished time):
@@ -64,7 +72,7 @@ Things to fix yourself:
 
 ## Why these skills are short
 
-`esl-error-feedback` is 65 lines and `esl-english-grammar` is 121 lines. Keeping both prompts compact leaves room in the context window for the student's actual writing, prior error log, and textbook unit.
+`esl-error-feedback` is 72 lines and `esl-english-grammar` is 127 lines. Keeping both prompts compact leaves room in the context window for the student's actual writing, prior error log, and textbook unit.
 
 ## License
 

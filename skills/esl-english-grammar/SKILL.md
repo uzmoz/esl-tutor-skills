@@ -2,16 +2,22 @@
 name: esl-english-grammar
 description: >-
   Write, adapt, and review ESL English grammar explanations, lesson notes,
-  homework worksheets, drills, and class tasks for Russian-speaking learners
+  homework worksheets, drills, and class tasks from prompts or dropped files
+  (textbook PDFs, DOCX, exam scans, photos) for Russian-speaking learners
   across levels A1-C1, including EGE (ЕГЭ) and IELTS preparation. Use whenever
-  creating or editing grammar explanations, gap-fills, transformations,
-  textbook adaptations (Murphy, Vince, English File, Solutions, Gold Experience),
-  or grammar answer keys.
+  creating or adapting grammar notes, gap-fills, transformations, textbook
+  units (Murphy, Vince, English File, Solutions, Gold Experience), or keys.
 ---
 
 # ESL English grammar authoring
 
 Write grammar materials the way a working teacher prepares a lesson: direct, accurate, level-calibrated, and solvable without guesswork.
+
+## 0. Drop-a-file intake and deliverables
+
+- **Confidence-gated routing:** Run immediately on clean textbook or exam pages (10 pages or fewer, no student answers) and state the inferred target CEFR level in 1 line so the teacher can override it. If a dropped file is a mixed scan (printed worksheet with handwritten answers), ask 1 line first: *"Printed worksheet with handwritten answers detected. Grade the student's work, or build a clean adapted worksheet?"* If it is pure student work, switch to `esl-error-feedback`.
+- **Large files:** Check PDF page count before reading; if a PDF has more than 10 pages and no unit or page range was given, stop and ask which unit or pages to adapt. For digital PDF/DOCX, extract text first (Python stdlib `zipfile` + `xml.etree` for DOCX, or `pdftotext`/`markitdown` if already installed); use vision for image-only scans or exam charts.
+- **Dual deliverables (write-new-only):** Never overwrite source files. Produce `<slug>-teacher.md` (compact lesson notes + answer key) and `<slug>-student.html` (self-contained offline A4 HTML with `@page { size: A4; margin: 16mm; }` and `break-inside: avoid` on exercises, watermark-free, no answer key). Convert to `<slug>-student.pdf` automatically if headless Chrome/Chromium/Edge, `weasyprint`, or `soffice` is already installed; otherwise print 1 line: `Open in browser -> Print -> Save as PDF (A4).`
 
 ## 1. Writing clear grammar explanations
 
