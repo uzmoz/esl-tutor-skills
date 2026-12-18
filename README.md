@@ -74,6 +74,10 @@ Things to fix yourself:
 
 `esl-error-feedback` is 72 lines and `esl-english-grammar` is 127 lines. Keeping both prompts compact leaves room in the context window for the student's actual writing, prior error log, and textbook unit.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 [MIT](LICENSE)
