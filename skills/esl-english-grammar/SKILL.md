@@ -4,124 +4,121 @@ description: >-
   Write, adapt, and review ESL English grammar explanations, lesson notes,
   homework worksheets, drills, and class tasks from prompts or dropped files
   (textbook PDFs, DOCX, exam scans, photos) for Russian-speaking learners
-  across levels A1-C1, including EGE (ЕГЭ) and IELTS preparation. Use whenever
-  creating or adapting grammar notes, gap-fills, transformations, textbook
-  units (Murphy, Vince, English File, Solutions, Gold Experience), or keys.
+  across levels A1-C1, including OGE, EGE (ЕГЭ), and IELTS preparation. Use
+  whenever creating or adapting grammar notes, gap-fills, transformations,
+  connected exam passages, or answer keys.
 ---
 
 # ESL English grammar authoring
 
-Write grammar materials the way a working teacher prepares a lesson: direct, accurate, level-calibrated, and solvable without guesswork.
+Write original grammar materials the way a working teacher prepares a lesson: accurate to standard British English usage, calibrated to the student's level, and solvable from context without guesswork.
 
-## 0. Drop-a-file intake and deliverables
+## 1. Canonical authority and unified British English standard
 
-- **Confidence-gated routing:** Run immediately on clean textbook or exam pages (10 pages or fewer, no student answers) and state the inferred target CEFR level in 1 line so the teacher can override it. If a dropped file is a mixed scan (printed worksheet with handwritten answers), ask 1 line first: *"Printed worksheet with handwritten answers detected. Grade the student's work, or build a clean adapted worksheet?"* If it is pure student work, switch to `esl-error-feedback`.
-- **Large files:** Check PDF page count before reading; if a PDF has more than 10 pages and no unit or page range was given, stop and ask which unit or pages to adapt. For digital PDF/DOCX, extract text first (Python stdlib `zipfile` + `xml.etree` for DOCX, or `pdftotext`/`markitdown` if already installed); use vision for image-only scans or exam charts.
-- **Dual deliverables (write-new-only):** Never overwrite source files. Produce `<slug>-teacher.md` (compact lesson notes + answer key) and `<slug>-student.html` (self-contained offline A4 HTML with `@page { size: A4; margin: 16mm; }` and `break-inside: avoid` on exercises, watermark-free, no answer key). Convert to `<slug>-student.pdf` automatically if headless Chrome/Chromium/Edge, `weasyprint`, or `soffice` is already installed; otherwise print 1 line: `Open in browser -> Print -> Save as PDF (A4).`
+All explanations, drills, and answer keys follow one unified British English house standard aligned with mainstream Oxford and Cambridge pedagogical grammar conventions across CEFR A1-C1, OGE, EGE, and IELTS.
 
-## 1. Writing clear grammar explanations
+### British English baseline
+- Spelling and morphology: `-ise` (`organise, realise, apologise`), `practise` (verb) / `practice` (noun), `-our` (`colour, neighbour`), `-re` (`centre`), doubled `-ll-` (`travelling, cancelled`), `towards`, `backwards`, `enquiry`, past participle `got` (not US `gotten`), straight quotes (`"..."`).
+- Everyday British usage: `at the weekend / at weekends`, `in/to hospital` (zero article for treatment as a patient), `have a bath / shower / holiday`, uncountable `accommodation`, `different from/to`, `Shall I / Shall we...?` for offers and suggestions, and `can't have / couldn't have` for negative past deduction (never `mustn't have` or US `must not have`).
+- Mention US variants only when relevant (such as a brief B1+ note that US English allows Past Simple with `just / already / yet`, or US-focused lessons).
 
-Build every grammar note around four parts:
+### Unified terminology and notation
 
-1. Form: exact structure, key contractions, and any spelling or irregular changes the student will need in the tasks.
-2. Meaning: plain explanation of when a speaker chooses this form, tied to a real situation instead of abstract metalanguage.
-3. Key contrast: the single competing form learners usually mix it up with (Present Perfect vs. Past Simple, `will` vs. `going to`, adjective vs. adverb).
-4. One right/wrong pair: a realistic student mistake paired with the fix.
-
-Compact example (B1 level):
-
-```text
-Notes: Present Perfect vs. Past Simple
-- Form: have/has + V3 (has worked, haven't seen) vs. V2 / did + V (worked, didn't see).
-- Meaning: Use Past Simple when the time is finished (yesterday, in 2022, last winter).
-  Use Present Perfect when the time is unfinished or the exact time does not matter.
-- Contrast: "I lived in Kazan for two years" (I moved away) vs. "I have lived in Kazan
-  for two years" (I still live there).
-- Check: Wrong: I have seen him yesterday. -> Right: I saw him yesterday.
-```
-
-Rules for accurate explanations:
-
-- Never overstate time markers. `For` works in both Past Simple (finished span) and Present Perfect (ongoing span). `Always` appears in Present Continuous for repeated irritation (*He's always losing his keys*). Teach the time relationship first, then list common markers as clues rather than guarantees.
-- Never test an untaught nuance. If an exercise expects `stop -> stopped`, stative vs. action `have`, or zero article before meals, state that rule in the Notes first or replace the item.
-- Anticipate Russian L1 interference whenever the target structure clashes with Russian grammar:
-
-| L1 trap | Russian interference | What to clarify in Notes |
+| Category | Canonical label (use) | Avoid as primary label |
 | :--- | :--- | :--- |
-| Articles (`a/an/the/zero`) | No article system | First mention vs. shared/specific item; singular countable nouns require a determiner; zero article for general plurals and uncountables. |
-| Stative verbs | No continuous split for states | `know`, `believe`, `own`, `seem`, `prefer` avoid Continuous; separate dual-meaning verbs (`think` opinion vs. mental process, `have` possession vs. *have dinner*). |
-| Present Perfect vs. Past Simple | Past tense covers both | Finished past anchor (*yesterday*, *in 2021*, *when I was ten*) requires Past Simple; unfinished period (*this week*) or present result takes Present Perfect. |
-| `good` vs. `well` | «хорошо» fits both slots | `good` is an adjective (*a good plan*, *tastes good*); `well` is an adverb (*speaks well*) or an adjective for health (*feel well*). |
-| Linking verbs | Adverbs follow «выглядит/звучит» | `look`, `feel`, `sound`, `smell`, `taste`, `seem` take adjectives (*looks tired*, *sounds odd*); action verbs take adverbs (*looked carefully*). |
-| `used to` vs. `be/get used to` | Both translate near «привык» | `used to + V` describes a past habit that stopped; `be/get used to + V-ing / noun` describes being or becoming accustomed now. |
-| Double negation | Standard in Russian | Keep one negative per clause: `didn't see anybody` or `saw nobody`, never `*didn't see nobody`. |
-| Active vs. passive | Reflexive `-ся` / 3pl «построили» | Use passive when the doer is unknown, obvious, or unimportant (*The bridge was built in 1998*, *I was told to wait*). |
+| Tenses | `Present Simple`, `Present Continuous`, `Past Simple`, `Past Continuous`, `Present Perfect` (`Present Perfect Simple` vs. `Present Perfect Continuous`), `Past Perfect` (`Past Perfect Simple`), `Past Perfect Continuous` | `Simple Past`, `Progressive`, `Pluperfect` |
+| Future forms | `(be) going to`, `will / shall`, `Present Continuous` (arrangements), `Present Simple` (timetables and time/conditional clauses), `Future Continuous`, `Future Perfect`, `Future Perfect Continuous` | `Future Simple` (English has no single future tense; note only when mapping FIPI specs) |
+| Verb classes | `state verbs` vs. `action verbs` (gloss `stative / dynamic` at B2-C1 only if the coursebook uses it) | Mixing `state` and `stative` in the same lesson |
+| Relative clauses | `defining` / `non-defining` (gloss non-defining as *extra-information clauses* at A2-B1) | `Type 1 / Type 2` |
+| Conditionals | `Zero, First, Second, Third, and Mixed Conditionals` (gloss `real / unreal / counterfactual` at C1) | Unnumbered semantic labels or Roman numerals (`Conditional II`) |
+| Non-finite forms | `verb + -ing` (`gerund` at B2-C1), `to + V1` (`to`-infinitive), `bare infinitive` (`infinitive without to`); notation `V1 / V1-s/es / V2 / V3 / V-ing` | Bare `infinitive` when `to` vs. bare matters |
 
-## 2. Writing unambiguous grammar tasks
+### Reconciled edge-case rules
+- `must` vs. `have to` and `needn't`: never test subjective `must` vs. `have to` in a single blank; test via notices, past/future/questions, or negation. At B2-C1, restrict `needn't` to a particular occasion and use `don't need to / don't have to` for general rules (see [clauses_modals_and_structures.md](./references/clauses_modals_and_structures.md) Section 3).
+- `was` vs. `were` in `I wish` and Second Conditional: teach `were` as the clean exam default and accept both `was` and `were` in speech and keys except in the fixed exam formula `If I were you` or when formal register is tested.
+- Other reconciled bans and additions: include `mean + -ing / to + V1` in the B1+ to C1 meaning-shift set; enforce Present Perfect with `just / already / yet` in BrE and exams; ban `used to` with a stated duration; require Past Simple when a past result no longer holds; ban `that` and omission in non-defining clauses, stranded-preposition `whom`, and fronted phrasal-verb particles (full rules in the reference modules below).
 
-Every exercise item should test one clear rule without forcing the student to guess what the author had in mind.
+## 2. Sentence-crafting rules (context first, markers second)
 
-### Single-answer design
+Time markers (`for`, `always`, `when`, `this morning`, `recently`) specify duration, frequency, or order; they do not lock a tense by themselves. Build the time anchor and aspect into the situation first, following five design principles:
 
-Supply enough context (time anchor, clause link, aspect cue) so only one choice fits. When English genuinely allows two answers (such as `will` / `going to`, or US Past Simple vs. UK Present Perfect with *just*), either tighten the prompt or explicitly accept both in the key.
-
-```text
-Weak:  She _____ (work) in Berlin for three years.  [both worked / has worked fit]
-Fixed: She _____ (work) in Berlin for three years, and she still loves her team there.
-Key:   has worked
-```
-
-### Modern time anchors
-
-Older editions of Murphy, Vince, or Solutions contain dated references ("a recent 2008 report", "since 2009") that read as distant past today. Update years relative to the current year, check `since`/`for` math, and verify that ongoing events or living-person references still hold.
+1. **Two-clause or two-turn pragmatic locking:** place each gap inside a two-sentence micro-situation or short A/B exchange where the un-gapped half forces one grammatical reading. Never write orphan bare stems.
+2. **Paired minimal-contrast items:** pair two sentences on the same verb and topic where one changed contextual fact flips the target form ("I clearly remember locking the door before we left" vs. "Remember to lock the door when you go out").
+3. **Single-answer rule:** every gap must have **one** unambiguous answer. Where British English genuinely allows two forms (`will / going to` in neutral predictions, `live / work` + `for / since` in Present Perfect Simple vs. Continuous, bare `before / after` in past sequence), either add a locking cue or state explicitly that more than one answer fits and list every valid form in the Answer Key.
+4. **Authentic connected genres and mixed editing:** use dialogues, emails, news notes, short narratives, and mixed-correctness editing tasks (some lines correct, some containing one real error) so learners evaluate grammar in discourse instead of mechanically altering every line.
+5. **Current topics and date calculations:** replace dated references ("a recent 2008 report", "since 2009"), verify all `since / for` durations, future dates, and living-vs-deceased facts against the current calendar year, and ban contrived keyword-hunting items or absurd sentences.
 
 ```text
+Weak:    She _____ (own) a flat in Berlin for three years.  [both owned and has owned fit]
+Locked:  She _____ (own) a flat in Berlin for three years, and she still lives there.  [has owned]
 Dated:   The new metro line opened in 2008, so passengers are still getting used to it.
 Updated: The new metro line opened six months ago, so passengers are still getting used to it.
 ```
 
-### Task hygiene
+## 3. Four-part grammar explanation framework
 
-- Keep distractors on-topic. Do not hide an unrelated preposition trap, rare irregular spelling, or advanced vocabulary word inside a drill targeting a different grammar point.
-- Vary tested forms across each set. In a 6-10 item block, avoid repeating the same inflection (such as testing 3rd-person singular `-s` three times). Mix affirmatives, negatives, questions, irregular forms, and active/passive where the unit covers them.
-- Write natural sentences. Use everyday speech, realistic messages, or plausible news items instead of contrived textbook sentences (*The postman rarely brings parcels to elephants*).
+Build every grammar note in four short parts, starting with meaning before form:
 
-### Exam format rules
-
-- FIPI EGE (ЕГЭ) Tasks 19-24 (Grammar): format Blank #1 keys in ALL CAPS, full uncontracted forms, no spaces or apostrophes. Keep every change strictly grammatical (tenses, passive, participles, pronouns, plurals, comparatives, numerals) and never mix in word formation from Tasks 25-29.
+1. **Meaning and logic (minimal pair):** show when a speaker chooses the form through two contrasting real-life sentences.
+2. **Form:** exact structure (`V1 / V2 / V3 / V-ing`), contractions, and every spelling or irregular change required by the upcoming exercises.
+3. **Main contrast and Russian L1 trap:** clarify the main competing English form and any direct Russian transfer error.
+4. **Micro-check:** one realistic wrong-to-right pair targeting the likeliest mistake.
 
 ```text
-Base word -> Blank #1 key:
-NOT KNOW -> DIDNOTKNOW   |   BUILD -> WASBUILT   |   CHILD -> CHILDREN   |   GOOD -> BEST
+Notes: Present Perfect vs. Past Simple (B1)
+- Meaning: "Elena owned a flat in Minsk for three years, from 2020 to 2023" (closed past)
+  vs. "Elena has owned a flat in Warsaw for three years, and she plans to stay" (still true now).
+- Form: Present Perfect = have/has + V3 (has owned, haven't seen); Past Simple = V2 / did + V1 (owned, didn't see).
+- Contrast and L1 trap: Russian uses one past tense for both, and Present tense with "for/since".
+  Use Past Simple for finished anchors (yesterday, in 2023, when I was ten) or reversed results;
+  use Present Perfect for unfinished periods (this morning while still morning) or present results.
+- Check: Wrong: I live in Kazan for five years. / I have seen him yesterday.
+         Right: I have lived in Kazan for five years. / I saw him yesterday.
 ```
 
-- IELTS: target high-value accuracy features that move Band scores: tense consistency across clauses, passive voice for Academic Task 1 processes, relative clauses, hedging modals, clear referencing, and subject-verb agreement in longer sentences.
+Hard alignment rule: every tested trap, irregular form, spelling shift, or exception appearing in the exercises **must** be taught in the Notes first, or the item **must** be replaced. Check the 24-item Russian L1 catalogue in [russian_l1_and_exam_standards.md](./references/russian_l1_and_exam_standards.md) Section 1 whenever pre-empting transfer errors.
 
-## 3. Level calibration (A1-C1)
+## 4. A1-C1 level calibration and task sequencing
 
-Use this matrix when adapting B2-C2 reference books (Vince, Murphy, Hewings) for lower-level students or tightening standard coursebooks (English File, Solutions, Gold Experience):
+Check the student's active coursebook unit first so grammar notes reinforce their current syllabus. Trim dense reference chapters to match the CEFR target:
 
 | Level | Keep in Notes and practice | Trim or defer | Exercise design |
 | :--- | :--- | :--- | :--- |
-| A1-A2 | Core form, high-frequency irregulars, basic positive/negative/question patterns, one contrast at a time. | Rare exceptions, formal registers, double-contrast rules, heavy grammar terminology. | Short sentences (6-10 words), clear time anchors, guided choice before open gap-fill. |
-| B1 | Main tense contrasts, modals of obligation and deduction, 1st/2nd conditionals, core passive, reported statements, common verb patterns. | Literary inversion, mixed conditionals, subtle UK/US splits, archaic forms. | Short connected paragraphs, controlled error correction, light sentence rewrites. |
-| B2 | Full passive and causative, 3rd and mixed conditionals, past modals, participle clauses, meaning-shift verb patterns (`remember doing` vs. `to do`), full EGE 19-24 range. | Edge-case stylistic exceptions unless tested on the target exam. | Connected exam passages, multi-tense narratives, key-word transformations, targeted error spotting. |
-| C1 | Inversion, cleft sentences, ellipsis and substitution, subtle aspect/modal nuance, register control, academic hedging. | Mechanical conjugation drills the student already handles automatically. | Real-prose editing, discourse gap-fills, register rewrites, IELTS Band 7.5-8.5 accuracy fixes. |
+| A1-A2 | Core form, high-frequency irregulars, positive/negative/question patterns, one contrast at a time. | Rare exceptions, formal registers, double-contrast rules, heavy metalanguage. | Short contexts (6-12 words), clear time anchors, guided choice before open gap-fill. |
+| B1 | Main tense contrasts, modals of obligation and deduction, First/Second Conditionals, core passive, reported statements, common verb patterns. | Literary inversion, Mixed Conditionals, subtle UK/US splits, archaic forms. | Short dialogues and paragraphs, controlled error editing, light rewrites. |
+| B2 | Full passive and causative, Third/Mixed Conditionals, past modals, participle clauses, meaning-shift verb patterns, full EGE 19-24 scope. | Edge-case stylistic exceptions unless tested on the target exam. | Connected exam passages, multi-tense narratives, sentence transformations, mixed editing. |
+| C1 | Inversion, cleft sentences, ellipsis and substitution, subtle aspect/modal nuance, register control, academic hedging. | Mechanical conjugation drills the student already handles accurately. | Real-prose editing, discourse cloze, register rewrites, IELTS Band 7.5-8.5 fixes. |
 
-Adapting reference chapters in practice:
+Sequence every lesson block in four stages: **noticing** (short model text or minimal pair) -> **controlled contrast** (paired choices or guided gap-fill) -> **contextualised or exam practice** (connected passage, editing, or Blank #1 task) -> **production** (3-5 personalised speaking or writing prompts using the target form). Vary tested forms across every 6-10 item block so the same inflection is not repeated unnecessarily.
 
-- Check the student's active coursebook unit first so extra rules from Murphy or Vince reinforce their current sequence instead of jumping ahead.
-- Keep metalanguage proportional to the level: at A1-A2 lead with clear pattern examples and name grammar terms only when the label saves explanation time.
-- Trim dense reference units (e.g., Vince Conditionals for a B1 student: keep 0/1/2 conditionals and `unless`; defer `were to`, inverted `Had I known`, and mixed conditionals).
-- Cut low-yield mechanical drills in half and finish with 3-5 personalized speaking or writing prompts using the target form.
+## 5. Exam and deliverable rules
 
-## 4. Pre-delivery 6-point QA checklist
+### Official exam formats (FIPI and IELTS)
+- **FIPI OGE Tasks 20-28 (A2-B1) and EGE Tasks 19-24 vs. 25-29 (B1-B2):** keep grammatical inflection strictly separate from lexical derivation (OGE 29-34, EGE 25-29), never substitute synonyms or require unprompted modals, use 17-cell Blank #1 boxes matching official FIPI sheets (keys at 17 letters or fewer), and print ALL CAPS uncontracted forms primary with accepted variants in parentheses (full specifications in [russian_l1_and_exam_standards.md](./references/russian_l1_and_exam_standards.md) Section 2).
+- **IELTS Academic and General (GRA Bands 6.5-8.5):** target complex clause control without comma splices, passive processes and map changes (Academic Task 1), calibrated hedging modals (Task 2), non-defining `, which` and matching-subject participle clauses, subject-verb agreement across long noun phrases, and summary-noun referencing (full rubric targets in [russian_l1_and_exam_standards.md](./references/russian_l1_and_exam_standards.md) Section 2.3).
 
-Run all six checks before delivering any worksheet, lesson handout, or answer key:
+### File intake and deliverables
+- **File intake routing:** run directly on clean textbook or exam files (10 pages or fewer, no student writing) and state the inferred CEFR level in 1 line. For a printed worksheet with handwritten student answers, ask 1 line first whether to grade the work or build a clean adapted worksheet. For pure student work, switch to `esl-error-feedback`. For PDFs over 10 pages with no unit or page range specified, ask which unit or pages to adapt first.
+- **Large files:** extract text first for digital PDF/DOCX (`pdftotext`, `markitdown`, or Python stdlib `zipfile` + `xml.etree` for DOCX); use vision only for image-only scans or exam charts.
+- **Separate deliverables (write-new-only):** never overwrite source files. Keep the **Teacher Plan** (`<slug>-teacher.md`, 1 exercise per line in Answer Keys) separate from the watermark-free **Student Worksheet** (`<slug>-student.html` with `@page { size: A4; margin: 16mm; }` and `break-inside: avoid` on exercises, zero answer keys). Convert HTML to `<slug>-student.pdf` automatically via headless Chrome/Chromium/Edge, `weasyprint`, or `soffice` when installed (otherwise print: `Open in browser -> Print -> Save as PDF (A4).`).
 
-- [ ] Theory-practice alignment: every tested rule, exception, and spelling shift appears in the Notes; nothing untaught is graded.
-- [ ] Single-answer check: solve every gap without looking at the key; tighten any item with an accidental second valid answer, or explicitly list accepted variants.
-- [ ] Time-anchor check: all years, ages, and `since`/`for` spans make sense in the current year and match the required tense.
-- [ ] L1 trap check: predictable Russian interference points (articles, statives, `good`/`well`, linking verbs, passive, double negation) are addressed in Notes or key comments.
-- [ ] Formatting and pagination check: numbered items, uniform gap widths, clean spacing, separate answer key, and no orphaned headings or split exercises across pages.
-- [ ] Teacher-voice check: plain headings (*Notes*, *Practice*, *Review*, *Answers*) and direct wording; no AI filler, cheerleading, excessive exclamation marks, or gimmicky round labels.
+## 6. Mandatory 8-point pre-delivery QA gate
+
+Run all eight checks before delivering any grammar note, worksheet, class task, or answer key:
+
+- [ ] 1. **Blind single-answer solve:** complete every item without reading the key; tighten any gap with an accidental second valid answer, or list genuine British English variants explicitly.
+- [ ] 2. **Context-over-marker logic check:** confirm every answer is locked by the situation or second clause; never rely on a bare mechanical adverb cue (`for`, `always`, `this morning`, `when`).
+- [ ] 3. **Notes-cover-traps alignment:** verify every tested rule, exception, irregular verb, and spelling shift appears in the Notes first.
+- [ ] 4. **British English standard hygiene:** check unified labels (no `Simple Past`, `Progressive`, `Future Simple`, `Type 1/2`), British spelling (`-ise`, `-our`, `-ll-`, `got`), and reconciled edge-case rules.
+- [ ] 5. **Narrative coherence and current date calculations:** confirm consistent timelines across connected passages, `ago` vs. `earlier/before` in flashbacks, and accurate `since/for` counts for the current calendar year.
+- [ ] 6. **CEFR level and exam-format compliance:** verify vocabulary, metalanguage, OGE/EGE Blank #1 ALL CAPS rules (no 19-24 vs. 25-29 leakage), or IELTS GRA targets match the student's track.
+- [ ] 7. **Russian L1 trap coverage:** confirm predictable Russian transfer errors for the target structure are addressed in Notes or key comments.
+- [ ] 8. **Clean teacher prose and layout check:** plain headings (*Notes*, *Practice*, *Review*, *Answers*), natural teacher phrasing, zero AI tells (no cheerleading, no em/en dashes, no `not X, but Y`), uniform gap widths, and clean page breaks.
+
+## 7. Reference modules
+
+Load reference files only when the task covers that topic:
+
+- [Tenses, aspect, markers, and narrative logic](./references/tenses_and_aspect.md): load when teaching, contrasting, or writing exercises on present, past, Present Perfect, Past Perfect, future forms, state vs. action verbs, `used to / would`, time markers (`for, since, when, while, always, just/already/yet, this morning`), or multi-tense connected passages.
+- [Clauses, modals, verb patterns, and core structures](./references/clauses_modals_and_structures.md): load when authoring or reviewing Conditionals, conditional connectors (`unless, provided that, in case`), `I wish / If only`, Passive and Causative, Modals (obligation, deduction, ability, advice, expectation), verb patterns (`-ing` vs. `to + V1`, meaning-shift verbs, `be/get used to`), Articles, uncountable nouns, Quantifiers, determiners (`both/either/neither, each/every, other/another`), Reported Speech, embedded questions, Relative Clauses, Comparatives and Superlatives, Pronouns, Numerals, Participle clauses, Inversion, Cleft sentences, Unreal Past (`It's time`, `would rather`, `as if/as though`), Mandative Subjunctive, or Substitution (`do so`, `those of`).
+- [Russian L1 interference, exam standards, and textbook crosswalk](./references/russian_l1_and_exam_standards.md): load when diagnosing or pre-empting Russian L1 grammar traps (24-item catalogue, including dependent prepositions, punctuation/comma splices, word order, double negation, `good/well`, and `-y/-ies` spelling), authoring FIPI OGE 20-28, EGE 19-24 / 25-29, or IELTS GRA tasks, or checking pedagogical crosswalks (`have got vs. have`, `shall vs. will`, group nouns, punctuation).

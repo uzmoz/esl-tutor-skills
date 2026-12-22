@@ -2,6 +2,22 @@
 
 All notable changes to `esl-tutor-skills` are documented here.
 
+## 2.0.0 (2026-12-22)
+
+Major upgrade to both skills: unified British English grammar authoring with three on-demand reference modules, an 8-point pre-delivery QA gate, and teacher-only default output for homework feedback.
+
+### Added
+- **Three on-demand reference modules** under `skills/esl-english-grammar/references/` so base context stays small while deep rules load only when needed:
+  - `tenses_and_aspect.md` (tenses, aspect, time markers, state vs. action verbs, narrative logic)
+  - `clauses_modals_and_structures.md` (conditionals, modals, passive/causative, verb patterns, articles, quantifiers, relative clauses, C1 structures)
+  - `russian_l1_and_exam_standards.md` (24-item Russian L1 interference catalogue, FIPI OGE/EGE and IELTS GRA specifications, pedagogical crosswalks)
+- **Unified British English standard and 8-point QA gate** in `skills/esl-english-grammar/SKILL.md`: canonical terminology, reconciled edge-case rules, two-clause pragmatic locking, OGE Tasks 20-28 alongside EGE 19-24 / 25-29 and IELTS GRA, and mandatory pre-delivery verification.
+- **Copyright and original content notice** in `README.md` clarifying that all prompts, grammar syntheses, and examples are original pedagogical works with zero redistributed textbook content.
+
+### Changed
+- **Teacher-only by default in `esl-error-feedback`:** Output is now written strictly for the teacher's live class use (`Teacher cues for class` and `<slug>-teacher.md` in Full mode). Student-addressed messages and `<slug>-student.html` / `.pdf` are generated only when explicitly requested.
+- Updated `esl-error-feedback` warm-up drills to follow the upgraded 8-point QA gate and unified British English standard in `esl-english-grammar`.
+
 ## 1.1.0 (2026-12-18)
 
 Added a drop-a-file workflow so teachers can upload a student's homework or a textbook page with minimal prompting and get ready-to-use files back.
